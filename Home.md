@@ -19,19 +19,14 @@
     ***returns:***
 
         {
-            "user_response": {
-                "success": "Profile has been created.",
-                "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e",
-                "name": "SomeUser123"
-            }
+            "success": true
         }
 
     Or if the user already has a profile:
 
         {
-            "user_response": {
-                "error": "Profile already exists for this user."
-            }
+            "error": "profile already exists for this user",
+            "origin": "user"
         }
 
 * Use Endpoint **'get'** and the following dict format to get the profile of a user.
@@ -43,17 +38,13 @@
     ***returns:***
 
         {
-            "user_response": {
-                "success": {
-                    "registered": 1554230034915,
-                    "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e",
-                    "country": "Germany",
-                    "cluster_id": null,
-                    "name": "SomeUser123",
-                    "num_hacks": 0,
-                    "description": ""
-                }
-            }
+            "num_hacks": 0,
+            "description": "",
+            "registered": 1554647624246,
+            "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e",
+            "country": "Germany",
+            "cluster_id": null,
+            "name": "SomeUser123"
         }
 
 * Use Endpoint **'description'** and the following dict format to update the profile description.
@@ -67,10 +58,7 @@
     ***returns:***
 
         {
-            "user_response": {
-                "success": "Description has been updated.",
-                "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e"
-            }
+            "success": true
         }
 
 * Use Endpoint **'hacks'** and the following dict format to update the number of hacks of the user.
@@ -84,8 +72,7 @@
     ***returns:***
 
         {
-            "success": "Number of hacks has been updated.",
-            "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e"
+            "success": true
         }
 
 * Use Endpoint **'cluster'** and the following dict format to update the cluster of the user.
@@ -99,8 +86,7 @@
     ***returns:***
 
         {
-            "success": "Cluster has been updated.",
-            "user_uuid": "12961f02-2469-4777-9ce4-3eae82359a8e"
+            "success": true
         }
 
 * If the user does not exist:
@@ -108,8 +94,7 @@
     ***returns:***
 
         {
-            "user_response": {
-                "error": "Invalid user_uuid."
-            }
+            "error": "invalid user_uuid",
+            "origin": "user"
         }
 
